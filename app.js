@@ -286,4 +286,19 @@
       }
     });
   }
+
+  /* ------------------------------------------------------------------------
+     10. Botón flotante para volver arriba
+     ------------------------------------------------------------------------ */
+  const toTop = $('#toTop');
+  const toggleToTop = () => {
+    if (toTop) toTop.classList.toggle('show', window.scrollY > 520);
+  };
+  toggleToTop();
+  window.addEventListener('scroll', toggleToTop, { passive: true });
+  if (toTop) {
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+  }
 })();

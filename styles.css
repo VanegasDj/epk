@@ -1180,6 +1180,32 @@ button { -webkit-tap-highlight-color: transparent; }
 .social-item strong { margin-top: 6px; font-size: .84rem; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
 .social-item small { font-size: .68rem; line-height: 1.2; color: rgba(243, 238, 228, .5); }
 
+/* ---------- Botón flotante: volver arriba ---------- */
+.to-top {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(243, 238, 228, .2);
+  border-radius: 50%;
+  background: var(--brass);
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(.92);
+  box-shadow: 0 16px 34px -12px rgba(0, 0, 0, .65), 0 0 0 6px rgba(201, 150, 91, .12);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s ease, background .25s ease, box-shadow .25s ease;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--brass-2); transform: translateY(-2px); box-shadow: 0 20px 38px -12px rgba(0, 0, 0, .7), 0 0 0 8px rgba(201, 150, 91, .16); }
+.to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* ---------- Footer ---------- */
 .site-foot { padding: 26px 0 30px; background: var(--ink); border-top: 1px solid rgba(243, 238, 228, .08); color: rgba(243, 238, 228, .6); }
 .foot-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px 32px; flex-wrap: wrap; }
@@ -1338,6 +1364,8 @@ button { -webkit-tap-highlight-color: transparent; }
   .field { margin-bottom: 13px; }
 
   .social-icons { gap: 18px 10px; justify-content: center; }
+  .to-top { right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; }
+  .to-top svg { width: 18px; height: 18px; }
   .social-item { width: calc(33.333% - 8px); min-width: 92px; }
   .social-circle { width: 60px; height: 60px; }
   .social-circle svg { width: 25px; height: 25px; }
