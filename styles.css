@@ -1110,6 +1110,10 @@ button { -webkit-tap-highlight-color: transparent; }
   .to-top { width: 42px; height: 42px; }
 }
 
+@media (max-width: 860px) {
+  .marquee-track { animation-duration: 26s; }
+}
+
 @media (max-width: 680px) {
   .wrap { width: calc(100% - 28px); }
   .section { padding: 62px 0; }
@@ -1233,11 +1237,15 @@ button { -webkit-tap-highlight-color: transparent; }
   .boot { display: none; }
   .js .reveal { opacity: 1; transform: none; }
   .term-line { width: auto; max-width: 100%; animation: none; }
-  .marquee-track { animation: none; }
+  /* La cinta de géneros sigue moviéndose aunque el teléfono tenga "Reducir movimiento" (pedido expreso). */
+  .marquee-track { animation: marquee 38s linear infinite !important; }
   .viz-corte .old i, .viz-corte .new i { animation: none !important; transform: none; opacity: 1; }
   .viz-voz .beat:not(.new) i, .viz-voz .vocal i, .viz-voz .beat.new i { animation: none !important; transform: none; opacity: 1; }
   .eco-wave.a i, .eco-wave.b i { animation: none !important; transform: none; opacity: 1; }
   .eco-ring { display: none; }
   .viz-flash { display: none; }
   .hero-aura, .orb, .dawn-glow, .lens-core { animation: none !important; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .marquee-track { animation-duration: 26s !important; }
 }
